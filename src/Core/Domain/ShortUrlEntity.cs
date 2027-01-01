@@ -31,7 +31,7 @@ namespace Cloud5mins.ShortenerTools.Core.Domain
         public bool? IsArchived { get; set; }
         public string SchedulesPropertyRaw { get; set; } = string.Empty;
 
-        private List<Schedule> _schedules { get; set; } = new();
+        private List<Schedule>? _schedules { get; set; }
 
         //[IgnoreProperty]
         [IgnoreDataMember]

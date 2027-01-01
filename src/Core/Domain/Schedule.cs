@@ -27,7 +27,11 @@ namespace Cloud5mins.ShortenerTools.Core.Domain
             var bufferStart = pointInTime.AddMinutes(-DurationMinutes);
             var expires = pointInTime.AddMinutes(DurationMinutes);
 
-            CronExpression expression = CronExpression.Parse(Cron);
+            if (!CronExpression.TryParse(Cron, out var expression))
+            {
+                return false;
+            }
+
             var occurences = expression.GetOccurrences(bufferStart, expires);
 
             foreach (DateTime d in occurences)
